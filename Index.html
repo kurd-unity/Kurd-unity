@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌍 Kurd Unity | ئێس ئەی ئێم پی شۆپ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ==============================================
+           گڵۆبال دیزاین - زۆر جوان و مۆدێرن
+        ============================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ffd966;
+            --primary-dark: #e6b800;
+            --primary-glow: rgba(255, 217, 102, 0.4);
+            --secondary: #00e6b8;
+            --secondary-glow: rgba(0, 230, 184, 0.3);
+            --accent: #ff6b6b;
+            --dark: #0b0f1c;
+            --darker: #070a14;
+            --card-bg: rgba(18, 25, 45, 0.85);
+            --glass-edge: rgba(255, 255, 255, 0.08);
+            --text: #f0f3fa;
+            --text-muted: #9aa4bf;
+            --border-glow: rgba(255, 217, 102, 0.25);
+            --shadow-xl: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.3);
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0e1a, #02040c);
+            color: var(--text);
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            min-height: 100vh;
+            padding: 25px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ئەنیمەیشنی پاشخانی جوڵاو */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        .animated-bg .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+        .orb1 { width: 50vw; height: 50vw; background: #2a2f5c; top: -20vh; left: -20vw; }
+        .orb2 { width: 60vw; height: 60vw; background: #1f3a4b; bottom: -30vh; right: -20vw; animation-duration: 25s; }
+        .orb3 { width: 40vw; height: 40vw; background: #2d1f4a; top: 40vh; left: 30vw; animation-duration: 20s; opacity: 0.25; }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.1); }
+        }
+
+        /* ===== گڵۆسی سەرەوە (دێڤلۆپەر) ===== */
+        .dev-signature {
+            position: fixed;
+            top: 18px;
+            right: 25px;
+            background: rgba(10, 14, 26, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 6px 20px;
+            border-radius: 60px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 9999;
+            font-family: monospace;
+            box-shadow: 0 0 12px var(--primary-glow);
+            transition: var(--transition-smooth);
+        }
+        .dev-signature i {
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+        .dev-signature:hover {
+            background: var(--primary);
+            color: #0a0e1a;
+            border-color: white;
+            box-shadow: 0 0 22px var(--primary);
+        }
+
+        /* ===== نەرمەکاڵاکانی سەرەوە ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ناوەرگی سێرڤەر (گڵۆسی تایبەت) */
+        .server-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border-radius: 70px;
+            padding: 12px 28px;
+            margin-bottom: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid var(--glass-edge);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+        }
+        .server-bar:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 28px rgba(255, 217, 102, 0.2);
+        }
+        .server-ip {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-family: 'Fira Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+        }
+        .server-status {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        .online-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--secondary);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--secondary);
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: scale(1); box-shadow: 0 0 0 0 var(--secondary); }
+            100% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 12px 4px var(--secondary); }
+        }
+        .players-count {
+            background: linear-gradient(135deg, #00e6b8, #00a88a);
+            color: #010101;
+            font-weight: bold;
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0,230,184,0.4);
+        }
+        .discord-link {
+            background: #5865f2;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(88,101,242,0.3);
+        }
+        .discord-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px #5865f270;
+            background: #4752c4;
+        }
+
+        /* سەرنووسە */
+        .main-header {
+            text-align: center;
+            margin: 15px 0 40px;
+        }
+        .main-header h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #ffdd99, #ffb347, #ffcc66);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+        .main-header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-top: 6px;
+        }
+
+        /* بۆکسی چوونەژوورەوە - شووشەیی */
+        .login-box {
+            max-width: 470px;
+            margin: 0 auto 55px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 42px 38px;
+            border: 1px solid rgba(255, 215, 120, 0.3);
+            box-shadow: var(--shadow-xl);
+            transition: 0.2s;
+        }
+        .login-box h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 32px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .input-group {
+            margin-bottom: 24px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ccd6f0;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 16px 22px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1.5px solid #2d3a5e;
+            border-radius: 44px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 16px var(--primary-glow);
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            background: linear-gradient(95deg, #ffd966, #f5b042);
+            color: #0b0e1a;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(255, 200, 80, 0.3);
+            background: linear-gradient(95deg, #ffe08c, #ffb347);
+        }
+
+        /* ===== مێنیوی سەرەکی (ناوەڕاست) ===== */
+        .main-nav {
+            background: rgba(12, 20, 35, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 70px;
+            padding: 8px 20px;
+            margin-bottom: 42px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid rgba(255,217,102,0.3);
+        }
+        .nav-item {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #eef2ff;
+            letter-spacing: 0.3px;
+        }
+        .nav-item:hover {
+            background: rgba(255, 217, 102, 0.2);
+            color: #ffeaac;
+        }
+        .nav-item.active {
+            background: var(--primary);
+            color: #0a0e1a;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* کارتەکان و بەشەکان */
+        .home-page, .shopping-page, .rules-page, .tutorials-page, .balance-page, .code-page {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border-radius: 38px;
+            padding: 32px 28px;
+            border: 1px solid rgba(255,215,0,0.2);
+            transition: var(--transition-smooth);
+        }
+        /* تێکست و خۆشکاری */
+        .welcome-banner {
+            background: linear-gradient(115deg, rgba(255, 217, 102, 0.18), rgba(255, 180, 70, 0.1));
+            border-radius: 32px;
+            padding: 28px;
+            margin-bottom: 30px;
+            border-right: 6px solid var(--primary);
+        }
+        .account-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin: 32px 0;
+        }
+        .info-card {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 26px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid var(--glass-edge);
+            transition: 0.2s;
+        }
+        .info-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .info-card i {
+            font-size: 2.4rem;
+            color: var(--primary);
+        }
+        .product-card, .shop-category, .tutorial-item, .owner-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 28px;
+            padding: 22px;
+            border: 1px solid rgba(255,215,0,0.2);
+            transition: all 0.25s;
+        }
+        .product-card:hover, .shop-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.5);
+        }
+        .shop-item-image {
+            border-radius: 22px;
+            background: #141c2c;
+        }
+        .price {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        .buy-btn {
+            background: linear-gradient(95deg, #00e6b8, #00b38a);
+            border: none;
+            border-radius: 50px;
+            padding: 12px;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.2s;
+        }
+        /* پانێلی خاوەن */
+        .owner-panel {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 42px;
+            margin-top: 35px;
+            border: 2px solid var(--primary);
+        }
+        .owner-tab {
+            background: #101826;
+            border: 1px solid #2d3a5e;
+        }
+        .owner-tab.active {
+            background: var(--primary);
+            color: #0a0e1a;
+        }
+        button.icon-btn {
+            background: #2a3a60;
+            border-radius: 60px;
+            width: 38px;
+            height: 38px;
+        }
+        /* ئەنیمەیشنی بڵق */
+        .owner-float {
+            background: radial-gradient(circle, #ffd966, #f5a623);
+            box-shadow: 0 0 35px #ffd966;
+            transition: 0.2s;
+        }
+        @media (max-width: 780px) {
+            .main-header h1 { font-size: 2.5rem; }
+            .server-bar { flex-direction: column; text-align: center; }
+            .dev-signature { top: 8px; right: 12px; font-size: 0.7rem; padding: 3px 12px; }
+            .login-box { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="animated-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+</div>
+<div class="dev-signature"><i class="fas fa-code"></i> Dev Kakarot - Adolf - Tola</div>
+<div class="container">
+    <div class="server-bar">
+        <div class="server-ip">🌐 188.165.192.24:8097</div>
+        <div class="server-status">
+            <span class="online-dot"></span><span>سێرڤەر ئۆنلاینە</span>
+            <span class="players-count">38/120</span>
+            <a href="https://discord.gg/t8QRYSjRE" target="_blank" class="discord-link"><i class="fab fa-discord"></i> دیسکۆرد</a>
+        </div>
+    </div>
+    <div class="main-header"><h1>🌍 Kurd Unity</h1><p>پلاتفۆرمی فرۆشتنی کەلوپەلی ڤیپ</p></div>
+    <div id="loginPage">
+        <div class="login-box">
+            <h2>🔐 داخڵبوون</h2>
+            <div class="input-group"><label>ناوی یاریکەر</label><input type="text" id="loginUsername" placeholder="ناوی ئەکاونتی سێرڤەر"></div>
+            <div class="input-group"><label>پاسۆرد</label><input type="password" id="loginPassword" placeholder="********"></div>
+            <button class="btn" onclick="login()"><i class="fas fa-sign-in-alt"></i> چوونە ژوورەوە</button>
+        </div>
+    </div>
+    <div id="mainContent" style="display:none;">
+        <div class="top-nav" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); border-radius: 70px; padding: 12px 25px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap:wrap;">
+            <div class="welcome-text"><i class="fas fa-crown"></i> <span id="welcomeUsername"></span></div>
+            <div class="balance"><i class="fas fa-coins"></i> <span>Kurp: <span id="userCoins">0</span></span></div>
+            <a href="#" class="logout-btn" style="background:#ff6b6b; padding:8px 22px; border-radius:50px; text-decoration:none;" onclick="logout()"><i class="fas fa-sign-out-alt"></i> دەرچوون</a>
+        </div>
+        <div class="main-nav"><div class="nav-item active" onclick="showPage('home')">سەرەکی</div><div class="nav-item" onclick="showPage('shopping')">شۆپینگ</div><div class="nav-item" onclick="showPage('rules')">یاساکان</div><div class="nav-item" onclick="showPage('tutorials')">ڕێنمایی</div><div class="nav-item" onclick="showPage('balance')">گواستنەوە</div><div class="nav-item" onclick="showPage('code')">کۆد</div></div>
+        <div id="pagesContainer">
+            <div id="homePage" class="home-page"><div class="welcome-banner"><h2>بەخێربێیت <span id="homeUsername"></span> !</h2><p>خۆزگە بە کڕینی کەلوپەلی ڤیپ</p></div>
+            <div class="account-info"><div class="info-card"><i class="fas fa-coins"></i><div><h4>Kurpەکانت</h4><p id="homeCoins">0 Kurp</p></div></div><div class="info-card"><i class="fas fa-home"></i><div><h4>خانووەکانت</h4><p>0</p></div></div><div class="info-card"><i class="fas fa-car"></i><div><h4>سەیارەکانت</h4><p>0</p></div></div><div class="info-card"><i class="fas fa-tshirt"></i><div><h4>سکینەکان</h4><p>0</p></div></div></div>
+            <div class="transfer-history" id="purchaseHistory"><div class="history-item">هێشتا هیچ کڕینێک نییە</div></div></div>
+            <div id="shoppingPage" style="display:none;" class="shopping-page"><h2 style="color:var(--primary);">🛒 کەلوپەلەکان</h2><div class="shop-categories" id="shopCategories"></div></div>
+            <div id="rulesPage" style="display:none;" class="rules-page"><ul class="rules-list"><li><i class="fas fa-check-circle"></i> ڕێزگرتن لە هەمووان</li><li><i class="fas fa-check-circle"></i> قەدەغەی چیت و هەک</li><li><i class="fas fa-check-circle"></i> پابەندبوون بە ڕۆڵپلەیی</li><li><i class="fas fa-check-circle"></i> ڕێز لە ئەدمین</li></ul></div>
+            <div id="tutorialsPage" style="display:none;" class="tutorials-page"><div class="tutorial-item"><h3>🔰 چۆن Kurp وەربگرین؟</h3><p>لە ڕێگای یاریکردن و کۆدەکان</p></div><div class="tutorial-item"><h3>🛍️ کڕین</h3><p>بڕۆ بەشی شۆپینگ و کلیک لە کڕین</p></div></div>
+            <div id="balancePage" style="display:none;" class="balance-page"><div class="transfer-form"><div class="tutorial-item"><h3>💸 گواستنەوەی Kurp</h3><div class="input-group"><label>ناوی بەکارهێنەر</label><input type="text" id="transferToUser"></div><div class="input-group"><label>بڕی Kurp</label><input type="number" id="transferAmount"></div><button class="btn btn-success" onclick="showTransferConfirm()">گواستنەوە</button></div><div id="transferHistory"></div></div></div>
+            <div id="codePage" style="display:none;" class="code-page"><div class="code-input-area"><textarea id="codeInput" placeholder="کۆدەکەت لێرە بنوسە..."></textarea><button class="btn btn-success" onclick="submitCode()">پشتڕاستکردنەوە</button><div id="redeemedCodes" style="margin-top:25px;"></div></div></div>
+        </div>
+        <div class="owner-panel" id="ownerPanel" style="display:none;"><h2><i class="fas fa-crown"></i> پانێلی خاوەن</h2><div class="owner-tabs"><div class="owner-tab active" onclick="switchOwnerTab('shop')">🛒 بەڕێوەبردنی شۆپ</div><div class="owner-tab" onclick="switchOwnerTab('codes')">🔑 کۆدەکان</div><div class="owner-tab" onclick="switchOwnerTab('users')">👥 بەکارهێنەران</div></div><div id="ownerShopTab"><button class="btn btn-success" style="width:auto;" onclick="showAddItemModal()">➕ زیادکردنی کەلوپەل</button><div class="owner-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:25px; margin-top:25px;"><div class="owner-card"><h3>🚗 سەیارەکان</h3><div id="carsList"></div></div><div class="owner-card"><h3>🎨 سکینەکان</h3><div id="skinsList"></div></div></div></div><div id="ownerCodesTab" style="display:none;"><div class="owner-card"><h3>🔑 دروستکردنی کۆدی نوێ</h3><div class="input-group"><label>کۆد</label><input type="text" id="newCode"></div><div class="input-group"><label>بڕی Kurp</label><input type="number" id="codeCoins"></div><button class="btn btn-success" onclick="generateCode()">دروستکردن</button></div><div id="codesList" style="margin-top:20px;"></div></div><div id="ownerUsersTab" style="display:none;"><div id="usersList"></div></div></div>
+    </div>
+</div>
+<div class="owner-float" onclick="showOwnerModal()"><i class="fas fa-crown"></i></div>
+<script>
+    let currentUser = null, isOwner = false, userCoins = 0;
+    const OWNER_CODE = "king123";
+ 
